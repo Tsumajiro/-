@@ -1,0 +1,171 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ja"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;連打王：罠エディション&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: sans-serif; text-align: center; background: #222; color: white; margin: 0; touch-action: none; overflow: hidden; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#game-container { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#timer { font-size: 2rem; color: #ff4757; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#score { font-size: 5rem; font-weight: bold; margin: 10px 0; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* 通常時のボタン */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#tap-area {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 250px; height: 250px; background: #1e90ff; color: white;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%; display: flex; justify-content: center; align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 2rem; font-weight: bold; transition: 0.1s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 0 #0984e3; user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* 罠（スワイプ）発動時のスタイル */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#tap-area.trap {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #ff4757 !important;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 0 #c0392b !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: shake 0.1s infinite;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes shake {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0% { transform: translateX(0); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>50% { transform: translateX(5px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>100% { transform: translateX(0); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#instruction { font-size: 1.5rem; margin-top: 20px; color: #f1c40f; height: 1.5em; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>button { padding: 15px 30px; font-size: 1.5rem; border-radius: 8px; border: none; background: #2ed573; color: white; margin-top: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="game-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="timer"&gt;残り時間: 10.00&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="score"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="instruction"&gt;スタートを押して！&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="tap-area"&gt;TAP!&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="start-btn"&gt;ゲーム開始&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let timeLeft = 10;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let isPlaying = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let timerId = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let isTrapMode = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// タッチ位置記録用</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let touchStartY = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const scoreDisp = document.getElementById('score');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const timerDisp = document.getElementById('timer');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const tapArea = document.getElementById('tap-area');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const startBtn = document.getElementById('start-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const instruction = document.getElementById('instruction');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 罠判定の数値（例：30回ごと）</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isTrapTurn = (s) =&gt; (s &gt; 0 &amp;&amp; s % 30 === 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// タッチ開始</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tapArea.addEventListener('touchstart', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!isPlaying) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>touchStartY = e.touches[0].clientY;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// もし罠モード（スワイプすべき時）なのにタップしたら負け</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (isTrapMode) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>gameOver("罠にハマった！(タップミス)");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// タッチ終了（ここでタップ成功を判定）</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tapArea.addEventListener('touchend', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!isPlaying || isTrapMode) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>score++;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>scoreDisp.textContent = score;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 次が罠のターンかチェック</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (isTrapTurn(score + 1)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>activateTrap();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// スワイプ検知（touchmove）</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tapArea.addEventListener('touchmove', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!isPlaying || !isTrapMode) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let moveY = e.touches[0].clientY;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let distance = Math.abs(moveY - touchStartY);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 30ピクセル以上動いたらスワイプ成功とみなす</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (distance &gt; 30) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>isTrapMode = false;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tapArea.classList.remove('trap');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>instruction.textContent = "ナイス回避！";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>score++; // スワイプも1カウントとする</p>
+<p class="p1"><span class="Apple-converted-space">                </span>scoreDisp.textContent = score;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function activateTrap() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isTrapMode = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tapArea.classList.add('trap');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>instruction.textContent = "⚠️ スワイプしろ！ ⚠️";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function gameOver(reason) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isPlaying = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>clearInterval(timerId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert(`${reason}\n最終スコア: ${score}`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resetGame();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function resetGame() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>timeLeft = 10;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isTrapMode = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isPlaying = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>scoreDisp.textContent = score;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>timerDisp.textContent = "残り時間: 10.00";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>instruction.textContent = "準備はいい？";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tapArea.classList.remove('trap');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>startBtn.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>startBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resetGame();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isPlaying = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>startBtn.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>instruction.textContent = "連打せよ！";</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>timerId = setInterval(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>timeLeft -= 0.01;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>timerDisp.textContent = `残り時間: ${Math.max(0, timeLeft).toFixed(2)}`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (timeLeft &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>isPlaying = false;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>clearInterval(timerId);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>alert(`タイムアップ！記録: ${score}回`);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>resetGame();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 10);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
